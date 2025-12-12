@@ -1,0 +1,57 @@
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+        "This file is @generated automatically"
+    ],
+    "content-hash": "0408d29056cbea07b048c395b0b02c92",
+    "packages": [
+        {
+            "name": "leonickl/pxp-matrix",
+            "version": "v1.2.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/leonickl/pxp-matrix.git",
+                "reference": "a7e148d092b5fd819fd775db9275b08f45ee0a95"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/leonickl/pxp-matrix/zipball/a7e148d092b5fd819fd775db9275b08f45ee0a95",
+                "reference": "a7e148d092b5fd819fd775db9275b08f45ee0a95",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.4"
+            },
+            "type": "project",
+            "autoload": {
+                "psr-4": {
+                    "PXP\\Matrix\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "authors": [
+                {
+                    "name": "Leo Nickl",
+                    "email": "leol@leonickl.de"
+                }
+            ],
+            "support": {
+                "issues": "https://github.com/leonickl/pxp-matrix/issues",
+                "source": "https://github.com/leonickl/pxp-matrix/tree/v1.2.0"
+            },
+            "time": "2025-12-12T21:57:53+00:00"
+        }
+    ],
+    "packages-dev": [],
+    "aliases": [],
+    "minimum-stability": "stable",
+    "stability-flags": {},
+    "prefer-stable": false,
+    "prefer-lowest": false,
+    "platform": {
+        "php": ">=8.4"
+    },
+    "platform-dev": {},
+    "plugin-api-version": "2.6.0"
+}

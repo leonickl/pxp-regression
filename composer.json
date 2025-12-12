@@ -1,0 +1,20 @@
+{
+    "name": "leonickl/pxp-regression",
+    "type": "library",
+    "autoload": {
+        "psr-4": {
+            "PXP\\Regression\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Leo Nickl",
+            "email": "leol@leonickl.de"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+        "php": ">=8.4",
+        "leonickl/pxp-matrix": "^1.0"
+    }
+}
