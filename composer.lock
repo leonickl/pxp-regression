@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "leonickl/pxp-matrix",
-            "version": "v1.3.0",
+            "version": "v1.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/leonickl/pxp-matrix.git",
-                "reference": "ed06129fccc0ac8cdd59ef3aab44dcdd8b9775e7"
+                "reference": "a220b477f1c94379f207491b6e7db945c75afa12"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/leonickl/pxp-matrix/zipball/ed06129fccc0ac8cdd59ef3aab44dcdd8b9775e7",
-                "reference": "ed06129fccc0ac8cdd59ef3aab44dcdd8b9775e7",
+                "url": "https://api.github.com/repos/leonickl/pxp-matrix/zipball/a220b477f1c94379f207491b6e7db945c75afa12",
+                "reference": "a220b477f1c94379f207491b6e7db945c75afa12",
                 "shasum": ""
             },
             "require": {
@@ -38,9 +38,9 @@
             ],
             "support": {
                 "issues": "https://github.com/leonickl/pxp-matrix/issues",
-                "source": "https://github.com/leonickl/pxp-matrix/tree/v1.3.0"
+                "source": "https://github.com/leonickl/pxp-matrix/tree/v1.4.0"
             },
-            "time": "2025-12-12T22:16:17+00:00"
+            "time": "2025-12-12T22:21:49+00:00"
         }
     ],
     "packages-dev": [],
