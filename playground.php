@@ -22,4 +22,5 @@ echo $reg->beta()->round(4), "\n",
     $reg->SSR(), "\n",
     $reg->SSE(), "\n",
     $reg->SST(), "\n",
-    $reg->R2();
+    $reg->R2(), "\n",
+    $reg->R2adj();

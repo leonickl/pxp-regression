@@ -56,4 +56,11 @@ readonly class Regression
     {
         return $this->SSE() / $this->SST();
     }
+
+    public function R2adj(): float
+    {
+        return 1 - $this->SSR() / $this->SST()
+            * ($this->y->length() - 1)
+            / ($this->y->length() - $this->X->width());
+    }
 }
