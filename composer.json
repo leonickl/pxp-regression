@@ -4,7 +4,10 @@
     "autoload": {
         "psr-4": {
             "PXP\\Regression\\": "src/"
-        }
+        },
+        "files": [
+            "functions.php"
+        ]
     },
     "authors": [
         {
