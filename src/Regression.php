@@ -30,4 +30,30 @@ readonly class Regression
     {
         return $this->predict($this->X);
     }
+
+    public function resid(): Vector
+    {
+        return $this->y->minus($this->fitted())->vector();
+    }
+
+    public function SSR(): float
+    {
+        $resid = $this->resid();
+        return $resid->inner($resid)->get(0, 0);
+    }
+
+    public function SSE(): float
+    {
+        return variation($this->fitted());
+    }
+
+    public function SST(): float
+    {
+        return variation($this->y);
+    }
+
+    public function R2(): float
+    {
+        return $this->SSE() / $this->SST();
+    }
 }

@@ -14,5 +14,12 @@ $X = new Matrix([
     [1, 4, 10],
 ]);
 
-echo new Regression($y, $X)->beta()->round(4), "\n",
-    new Regression($y, $X)->fitted()->round(4);
+$reg = new Regression($y, $X);
+
+echo $reg->beta()->round(4), "\n",
+    $reg->fitted()->round(4), "\n",
+    $reg->resid()->round(4), "\n",
+    $reg->SSR(), "\n",
+    $reg->SSE(), "\n",
+    $reg->SST(), "\n",
+    $reg->R2();
