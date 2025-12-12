@@ -14,18 +14,19 @@ readonly class Regression
         }
     }
 
-    public function beta(): Matrix
+    public function beta(): Vector
     {
         return $this->X->transpose()->times($this->X)->invert()
-            ->times($this->X->transpose())->times($this->y);
+            ->times($this->X->transpose())->times($this->y)
+            ->vector();
     }
 
-    public function predict(Matrix $X): Matrix
+    public function predict(Matrix $X): Vector
     {
-        return $X->times($this->beta());
+        return $X->times($this->beta())->vector();
     }
 
-    public function fitted(): Matrix
+    public function fitted(): Vector
     {
         return $this->predict($this->X);
     }
