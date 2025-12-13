@@ -1,26 +1,29 @@
 <?php
 
-use PXP\Matrix\Vector;
-use PXP\Matrix\Matrix;
-use PXP\Regression\Regression;
+use PXP\Regression\OLS;
 
 require __DIR__.'/vendor/autoload.php';
 
-$y = new Vector([10, 16, 19, 27]);
-$X = new Matrix([
+$y = vector([10, 16, 19, 27, 30, 40]);
+$X = matrix([
     [1, 1, 5],
     [1, 2, 1],
     [1, 3, 9],
     [1, 4, 10],
+    [1, 7, 20],
+    [1, 8, 27],
 ]);
 
-$reg = new Regression($y, $X);
+$reg = new OLS($y, $X);
 
-echo $reg->beta()->round(4), "\n",
-    $reg->fitted()->round(4), "\n",
-    $reg->resid()->round(4), "\n",
-    $reg->SSR(), "\n",
-    $reg->SSE(), "\n",
-    $reg->SST(), "\n",
-    $reg->R2(), "\n",
-    $reg->R2adj();
+echo $X, "\n", $reg->beta()->round(4), "\n",
+    // $reg->fitted()->round(4), "\n",
+    // $reg->resid()->round(4), "\n",
+    // $reg->SSR(), "\n",
+    // $reg->SSE(), "\n",
+    // $reg->SST(), "\n",
+    // $reg->R2(), "\n",
+    $reg->R2adj(), "\n",
+    $reg->sigma(), "\n\n",
+    $reg->betaStdErr()->round(4), "\n\n",
+    $reg->summary(), "\n";

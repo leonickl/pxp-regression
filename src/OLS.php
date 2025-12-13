@@ -6,7 +6,7 @@ use PXP\Matrix\Matrix;
 use PXP\Matrix\Vector;
 use Exception;
 
-readonly class Regression
+readonly class OLS
 {
     public function __construct(private Vector $y, private Matrix $X) {
         if($y->length() !== $X->height()) {
@@ -44,12 +44,12 @@ readonly class Regression
 
     public function SSE(): float
     {
-        return variation($this->fitted());
+        return $this->fitted()->variation();
     }
 
     public function SST(): float
     {
-        return variation($this->y);
+        return $this->y->variation();
     }
 
     public function R2(): float
@@ -62,5 +62,63 @@ readonly class Regression
         return 1 - $this->SSR() / $this->SST()
             * ($this->y->length() - 1)
             / ($this->y->length() - $this->X->width());
+    }
+
+    public function n(): int
+    {
+        return $this->y->length();
+    }
+
+    public function p(): int
+    {
+        return $this->X->width();
+    }
+
+    public function df(): int
+    {
+        return $this->n() - $this->p();
+    }
+
+    public function sigma2(): float
+    {
+        return $this->SSR() / $this->df();
+    }
+
+    public function sigma(): float
+    {
+        return $this->sigma2() ** .5;
+    }
+
+    public function betaVarCov(): Matrix
+    {
+        return $this->X->transpose()->times($this->X)->invert()
+            ->scalar($this->sigma2());
+    }
+
+    public function betaVar(): Vector
+    {
+        return $this->betaVarCov()->diag();
+    }
+
+    public function betaStdErr(): Vector
+    {
+        return $this->betaVar()->map(fn($var) => $var ** .5)->vector();
+    }
+
+    public function summary(): string
+    {
+        $table = [];
+
+        for($j = 0; $j < $this->p(); $j++) {
+            // $table[] = ["x_j", $beta->get($j, 0), $stderr->get($j, 0)];
+        }
+
+        $summary = "Regression:\n\n";
+
+        $beta = $this->beta();
+        $stderr = $this->betaStdErr();
+
+
+        return $summary;
     }
 }
