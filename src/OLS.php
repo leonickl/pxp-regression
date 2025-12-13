@@ -166,7 +166,7 @@ class OLS
             ->cbind($this->pValues->map(fn($p) => $p < .001 ? sprintf('%.4e', $p) : round($p, 4)))
             ->cbind($this->pValues->map(fn($p) => $this->significance($p)))
             ->columns(['estimate', 'std. error', 't-value', 'p-value', ''])
-            ->index($this->X->columns());
+            ->index(array_map(fn($index) => '   '.$index, $this->X->columns()));
 
         $infos = '  R² '.round($this->R2, 4).', adjusted R² '.round($this->R2adj, 4).', '.$this->df.' degrees of freedom';
 
