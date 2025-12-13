@@ -4,6 +4,7 @@ namespace LeoNickl\Regression;
 
 use LeoNickl\Matrix\Matrix;
 use LeoNickl\Matrix\Vector;
+use LeoNickl\Regression\T;
 use Exception;
 
 class OLS
@@ -12,6 +13,7 @@ class OLS
         'beta', 'fitted', 'resid', 'SSR', 'SSE', 'SST',
         'R2', 'R2adj', 'n', 'p', 'df', 'sigma2', 'sigma',
         'betaVarCov', 'betaVar', 'betaStdErr',
+        'tValues', 'pValues',
     ];
 
     private array $cache;
@@ -113,21 +115,39 @@ class OLS
         return $this->betaVar->map(fn($var) => $var ** .5)->vector();
     }
 
+    private function tValues(): Vector
+    {
+        $tValues = [];
+
+        for($j = 0; $j < $this->p; $j++) {
+            $tValues[] = $this->beta->get($j, 0) / $this->betaStdErr->get($j, 0);
+        }
+
+        return vector($tValues);
+    }
+
+    private function pValues(): Vector
+    {
+        return $this->tValues->map(fn($t) => (1 - T::cdf($this->df, abs($t))) * 2)->vector();
+    }
+
     public function summary(): string
     {
         $table = [];
 
         for($j = 0; $j < $this->p; $j++) {
-            // $table[] = ["x_j", $beta->get($j, 0), $stderr->get($j, 0)];
+            $table[] = [
+                $this->beta->get($j, 0),
+                $this->betaStdErr->get($j, 0),
+                $this->tValues->get($j, 0),
+                $this->pValues->get($j, 0),
+            ];
         }
 
-        $summary = "Regression:\n\n";
-
-        $beta = $this->beta();
-        $stderr = $this->betaStdErr();
-
-
-        return $summary;
+        return matrix($table)
+            ->round(4)
+            ->columns(['estimate', 'std. error', 't-value', 'p-value'])
+            ->index($this->X->columns());
     }
 
     public function __get(string $name)

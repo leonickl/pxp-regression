@@ -39,7 +39,9 @@ $reg->SST // sum of squares – total (variation of actual values y)
 $reg->R2 // R² (coefficient of determination)
 $reg->R2adj // adjusted R²
 $reg->sigma // residual standard error
-$reg->betaStdErr->round(4) // standard errors for estimated parameters
+$reg->betaStdErr // standard errors for estimated parameters
+$reg->tValues // T-statistics for test with H0: beta_j = 0
+$reg->pValues // corresponding p-values for the significance test
 
 // display regression output
 echo $reg->summary()

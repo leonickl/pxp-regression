@@ -12,19 +12,8 @@ $X = matrix([
     [1, 4, 10],
     [1, 7, 20],
     [1, 8, 27],
-]);
+])->columns(['const', 'x', 'z']);
 
 $reg = new OLS($y, $X);
 
-echo $X, "\n", $reg->beta->round(4), "\n",
-    $reg->fitted->round(4), "\n",
-    $reg->resid->round(4), "\n",
-    $reg->SSR, "\n",
-    $reg->SSE, "\n",
-    $reg->SST, "\n",
-    $reg->R2, "\n",
-    $reg->R2adj, "\n",
-    $reg->sigma, "\n\n",
-    $reg->betaStdErr->round(4), "\n\n";
-
-echo $reg->summary(), "\n";
+echo "\n", $reg->summary(), "\n";
