@@ -25,5 +25,6 @@ echo $X, "\n", $reg->beta->round(4), "\n",
     $reg->R2, "\n",
     $reg->R2adj, "\n",
     $reg->sigma, "\n\n",
-    $reg->betaStdErr->round(4), "\n\n",
-    $reg->summary, "\n";
+    $reg->betaStdErr->round(4), "\n\n";
+
+echo $reg->summary(), "\n";

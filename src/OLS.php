@@ -11,7 +11,7 @@ class OLS
     private const CACHEABLE = [
         'beta', 'fitted', 'resid', 'SSR', 'SSE', 'SST',
         'R2', 'R2adj', 'n', 'p', 'df', 'sigma2', 'sigma',
-        'betaVarCov', 'betaVar', 'betaStdErr', 'summary',
+        'betaVarCov', 'betaVar', 'betaStdErr',
     ];
 
     private array $cache;
@@ -113,7 +113,7 @@ class OLS
         return $this->betaVar->map(fn($var) => $var ** .5)->vector();
     }
 
-    private function summary(): string
+    public function summary(): string
     {
         $table = [];
 
