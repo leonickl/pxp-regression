@@ -16,14 +16,14 @@ $X = matrix([
 
 $reg = new OLS($y, $X);
 
-echo $X, "\n", $reg->beta()->round(4), "\n",
-    // $reg->fitted()->round(4), "\n",
-    // $reg->resid()->round(4), "\n",
-    // $reg->SSR(), "\n",
-    // $reg->SSE(), "\n",
-    // $reg->SST(), "\n",
-    // $reg->R2(), "\n",
-    $reg->R2adj(), "\n",
-    $reg->sigma(), "\n\n",
-    $reg->betaStdErr()->round(4), "\n\n",
-    $reg->summary(), "\n";
+echo $X, "\n", $reg->beta->round(4), "\n",
+    $reg->fitted->round(4), "\n",
+    $reg->resid->round(4), "\n",
+    $reg->SSR, "\n",
+    $reg->SSE, "\n",
+    $reg->SST, "\n",
+    $reg->R2, "\n",
+    $reg->R2adj, "\n",
+    $reg->sigma, "\n\n",
+    $reg->betaStdErr->round(4), "\n\n",
+    $reg->summary, "\n";
