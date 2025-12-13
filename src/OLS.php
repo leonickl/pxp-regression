@@ -7,6 +7,9 @@ use LeoNickl\Matrix\Vector;
 use LeoNickl\Regression\T;
 use Exception;
 
+/**
+ * Ordinary Least Squares Estimation
+ */
 class OLS
 {
     private const CACHEABLE = [
