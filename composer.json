@@ -1,9 +1,9 @@
 {
-    "name": "leonickl/pxp-regression",
+    "name": "leonickl/regression",
     "type": "library",
     "autoload": {
         "psr-4": {
-            "PXP\\Regression\\": "src/"
+            "LeoNickl\\Regression\\": "src/"
         },
         "files": [
             "functions.php"
@@ -18,6 +18,6 @@
     "minimum-stability": "stable",
     "require": {
         "php": ">=8.4",
-        "leonickl/pxp-matrix": "^1.0"
+        "leonickl/matrix": "^2.0"
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-use PXP\Regression\OLS;
+use LeoNickl\Regression\OLS;
 
 require __DIR__.'/vendor/autoload.php';
 

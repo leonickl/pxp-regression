@@ -1,9 +1,9 @@
 <?php
 
-namespace PXP\Regression;
+namespace LeoNickl\Regression;
 
-use PXP\Matrix\Matrix;
-use PXP\Matrix\Vector;
+use LeoNickl\Matrix\Matrix;
+use LeoNickl\Matrix\Vector;
 use Exception;
 
 class OLS

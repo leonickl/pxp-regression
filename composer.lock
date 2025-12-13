@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0408d29056cbea07b048c395b0b02c92",
+    "content-hash": "b967a8eb5db489d07d3001bff56a3a92",
     "packages": [
         {
-            "name": "leonickl/pxp-matrix",
-            "version": "v1.7.0",
+            "name": "leonickl/matrix",
+            "version": "v2.0.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/leonickl/pxp-matrix.git",
-                "reference": "a6d0e144d5ca01902bea4b65b78b09d767b14130"
+                "url": "https://github.com/leonickl/php-matrix.git",
+                "reference": "577a8791c633627e48c65f847d0531dd20719907"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/leonickl/pxp-matrix/zipball/a6d0e144d5ca01902bea4b65b78b09d767b14130",
-                "reference": "a6d0e144d5ca01902bea4b65b78b09d767b14130",
+                "url": "https://api.github.com/repos/leonickl/php-matrix/zipball/577a8791c633627e48c65f847d0531dd20719907",
+                "reference": "577a8791c633627e48c65f847d0531dd20719907",
                 "shasum": ""
             },
             "require": {
@@ -29,7 +29,7 @@
                     "functions.php"
                 ],
                 "psr-4": {
-                    "PXP\\Matrix\\": "src/"
+                    "LeoNickl\\Matrix\\": "src/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -40,10 +40,10 @@
                 }
             ],
             "support": {
-                "issues": "https://github.com/leonickl/pxp-matrix/issues",
-                "source": "https://github.com/leonickl/pxp-matrix/tree/v1.7.0"
+                "issues": "https://github.com/leonickl/php-matrix/issues",
+                "source": "https://github.com/leonickl/php-matrix/tree/v2.0.0"
             },
-            "time": "2025-12-13T14:28:00+00:00"
+            "time": "2025-12-13T15:08:59+00:00"
         }
     ],
     "packages-dev": [],
