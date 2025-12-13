@@ -18,6 +18,7 @@
     "minimum-stability": "stable",
     "require": {
         "php": ">=8.4",
-        "leonickl/matrix": "^2.0"
+        "leonickl/matrix": "^2.0",
+        "gburtini/distributions": "^0.0.2"
     }
 }
