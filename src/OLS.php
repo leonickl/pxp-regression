@@ -147,10 +147,10 @@ class OLS
             ];
         }
 
-        return matrix($table)
+        return "\n".matrix($table)
             ->round(4)
             ->columns(['estimate', 'std. error', 't-value', 'p-value'])
-            ->index($this->X->columns());
+            ->index($this->X->columns())."\n";
     }
 
     public function __get(string $name)
@@ -164,5 +164,10 @@ class OLS
         }
 
         return $this->cache[$name];
+    }
+
+    public function __toString(): string
+    {
+        return $this->summary();
     }
 }
