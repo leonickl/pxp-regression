@@ -134,23 +134,43 @@ class OLS
         return $this->tValues->map(fn($t) => (1 - T::cdf($this->df, abs($t))) * 2)->vector();
     }
 
-    public function summary(): string
+    public function significance(float $p): string
     {
-        $table = [];
-
-        for($j = 0; $j < $this->p; $j++) {
-            $table[] = [
-                $this->beta->get($j, 0),
-                $this->betaStdErr->get($j, 0),
-                $this->tValues->get($j, 0),
-                $this->pValues->get($j, 0),
-            ];
+        if($p < .001) {
+            return '***';
         }
 
-        return "\n".matrix($table)
+        if($p < .01) {
+            return '**';
+        }
+
+        if($p < .05) {
+            return '*';
+        }
+
+        if($p < .1) {
+            return '.';
+        }
+
+        return ' ';
+    }
+
+    public function summary(): string
+    {
+        $formula = '  '.$this->y->columns()[0].' ~ '.join(' + ', $this->X->columns());
+
+        $table = $this->beta
+            ->cbind($this->betaStdErr)
+            ->cbind($this->tValues)
             ->round(4)
-            ->columns(['estimate', 'std. error', 't-value', 'p-value'])
-            ->index($this->X->columns())."\n";
+            ->cbind($this->pValues->map(fn($p) => $p < .001 ? sprintf('%.4e', $p) : round($p, 4)))
+            ->cbind($this->pValues->map(fn($p) => $this->significance($p)))
+            ->columns(['estimate', 'std. error', 't-value', 'p-value', ''])
+            ->index($this->X->columns());
+
+        $infos = '  R² '.round($this->R2, 4).', adjusted R² '.round($this->R2adj, 4).', '.$this->df.' degrees of freedom';
+
+        return "\n$formula\n\n$table\n$infos\n\n";
     }
 
     public function __get(string $name)
