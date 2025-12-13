@@ -48,16 +48,16 @@
         },
         {
             "name": "leonickl/matrix",
-            "version": "v2.3.0",
+            "version": "v2.3.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/leonickl/php-matrix.git",
-                "reference": "97c54a1de30100b1f4ba4ddb07a8bbb56a3f9fcf"
+                "reference": "afd2cf7971f5570374b23a260bb9e6df327907e2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/leonickl/php-matrix/zipball/97c54a1de30100b1f4ba4ddb07a8bbb56a3f9fcf",
-                "reference": "97c54a1de30100b1f4ba4ddb07a8bbb56a3f9fcf",
+                "url": "https://api.github.com/repos/leonickl/php-matrix/zipball/afd2cf7971f5570374b23a260bb9e6df327907e2",
+                "reference": "afd2cf7971f5570374b23a260bb9e6df327907e2",
                 "shasum": ""
             },
             "require": {
@@ -81,9 +81,9 @@
             ],
             "support": {
                 "issues": "https://github.com/leonickl/php-matrix/issues",
-                "source": "https://github.com/leonickl/php-matrix/tree/v2.3.0"
+                "source": "https://github.com/leonickl/php-matrix/tree/v2.3.1"
             },
-            "time": "2025-12-13T18:56:09+00:00"
+            "time": "2025-12-13T19:39:37+00:00"
         }
     ],
     "packages-dev": [],
